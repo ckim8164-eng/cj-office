@@ -1,0 +1,17 @@
+{
+  "name": "창준 비서실",
+  "short_name": "창준 비서실",
+  "description": "창준 님 전용 · 쿼카 비서실 대시보드",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

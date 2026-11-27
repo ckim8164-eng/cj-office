@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <title>창준 비서실</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="창준 비서실" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <link rel="icon" type="image/png" href="./icon-512.png" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F4EFE6;
+      --surface-warm: #EFE7DA;
+      --border: #E5DAC8;
+      --text: #3C2B1E;
+      --text-muted: #84705E;
+      --accent: #8D5B34;
+      --accent-soft: #EFE3D3;
+      --green: #22A06B;
+      --green-bg: #E6F7EF;
+      --amber: #C97A16;
+      --amber-bg: #FFF4E0;
+      --blue: #2B6CB0;
+      --blue-bg: #EBF4FF;
+      --shadow: 0 6px 20px rgba(74, 55, 40, 0.06);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: env(safe-area-inset-bottom, 20px);
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px 32px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(34, 160, 107, 0.16);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(34, 160, 107, 0.2);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(74, 55, 40, 0.04);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 4px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn .t-ico {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 6px 14px rgba(141, 91, 52, 0.25);
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #FBF8F3 0%, #F5EFE5 100%);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Sub pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .mini-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .mini-pill.active-warm {
+      background: #FFF8E6;
+      border-color: #E7C87E;
+      color: #7E5912;
+    }
+
+    /* Office Map */
+    .map-wrap {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .map-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FAF7F2;
+    }
+
+    .map-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .room-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(141, 91, 52, 0.28);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 4px 12px rgba(60, 43, 30, 0.16);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .room-pin.selected {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      z-index: 3;
+    }
+
+    .motion-on .room-pin {
+      animation: floatPin 3.2s ease-in-out infinite;
+    }
+    .motion-on .room-pin:nth-child(2n) {
+      animation-delay: 0.7s;
+    }
+    .motion-on .room-pin:nth-child(3n) {
+      animation-delay: 1.3s;
+    }
+
+    @keyframes floatPin {
+      0%, 100% { transform: translate(-50%, -50%); }
+      50% { transform: translate(-50%, calc(-50% - 4px)); }
+    }
+
+    .room-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .room-detail-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+
+    /* Lists & Forms */
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-row {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 0 0 3px;
+    }
+
+    .item-title.done {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 11.5px;
+      border-radius: 9px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+
+    .textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-warm);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 16px) + 18px);
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(60, 43, 30, 0.94);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 99;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-avatar">👑</div>
+        <div>
+          <h1 class="brand-title">창준 비서실</h1>
+          <div class="brand-sub">
+            <span class="dot-live"></span>
+            <span>창준 님 전용 · 쿼카 본부</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="quickBackupBtn" title="데이터 JSON 백업">💾 백업</button>
+        <span class="status-pill"><span class="dot-live"></span>가동 중</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="map"><span class="t-ico">🗺️</span>오피스 맵</button>
+      <button class="tab-btn" data-tab="meeting"><span class="t-ico">💬</span>회의실</button>
+      <button class="tab-btn" data-tab="tasks"><span class="t-ico">📋</span>작업실</button>
+      <button class="tab-btn" data-tab="status"><span class="t-ico">📊</span>비서현황</button>
+      <button class="tab-btn" data-tab="memo"><span class="t-ico">📝</span>메모·백업</button>
+    </nav>
+
+    <!-- 1. 오피스 맵 -->
+    <section id="tab-map">
+      <div class="card hero-card">
+        <div class="hero-tag">👑 창준 비서실 본부</div>
+        <h2 class="hero-title">창준 님, 4개 파트가 대기 중이에요</h2>
+        <p class="hero-desc">방이나 캐릭터를 눌러 보세요. 파트별 최근 보고와 진행 상황을 바로 볼 수 있어요.</p>
+      </div>
+
+      <div class="pill-row">
+        <button class="mini-pill active-warm" id="motionToggle">✨ 움직임 ON</button>
+        <span class="mini-pill">🟢 4개 파트 가동</span>
+        <span class="mini-pill">👥 ON 쿼카 외 3파트</span>
+      </div>
+
+      <div class="map-wrap motion-on" id="mapWrap">
+        <div class="map-stage" id="mapStage">
+          <img src="./office-map.png" alt="창준 비서실 오피스 맵" />
+          <button class="room-pin selected" data-room="hq" style="left:52%; top:29%;">🎯 지휘실</button>
+          <button class="room-pin" data-room="meeting" style="left:22%; top:53%;">🏛️ 대회의실</button>
+          <button class="room-pin" data-room="trials" style="left:40%; top:53%;">🎁 체험단</button>
+          <button class="room-pin" data-room="blog" style="left:52%; top:56%;">✍️ 블로그</button>
+          <button class="room-pin" data-room="mail" style="left:65%; top:53%;">📬 메일·일정</button>
+          <button class="room-pin" data-room="lounge" style="left:79%; top:75%;">☕ 라운지</button>
+        </div>
+      </div>
+
+      <div class="card" id="roomDetailCard"></div>
+    </section>
+
+    <!-- 2. 회의실 -->
+    <section id="tab-meeting" class="hidden">
+      <div class="card">
+        <div class="section-title">
+          <span>💬 결정·회의 기록</span>
+          <span class="badge badge-blue" id="meetingCountBadge">0건</span>
+        </div>
+        <div class="item-list" id="meetingList"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>새 안건 / 지시 기록</span></div>
+        <div class="form-grid">
+          <input class="input" id="meetingTitle" placeholder="예: 체험단 자동 신청 조건 확정" />
+          <textarea class="textarea" id="meetingNote" style="min-height:74px;" placeholder="결정된 기준이나 메모를 적어 두세요"></textarea>
+          <button class="btn btn-primary" id="addMeetingBtn">+ 기록 추가</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 작업실 -->
+    <section id="tab-tasks" class="hidden">
+      <div class="card">
+        <div class="section-title">
+          <span>📋 진행·대기 작업</span>
+          <span class="badge badge-green" id="taskCountBadge">0건</span>
+        </div>
+        <div class="filter-chips">
+          <button class="chip active" data-filter="all">전체</button>
+          <button class="chip" data-filter="체험단">체험단</button>
+          <button class="chip" data-filter="블로그">블로그</button>
+          <button class="chip" data-filter="생활·행정">생활·행정</button>
+          <button class="chip" data-filter="done">완료됨</button>
+        </div>
+        <div class="item-list" id="taskList"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>새 작업 추가</span></div>
+        <div class="form-grid">
+          <input class="input" id="taskTitle" placeholder="작업 제목 (예: 제이엠솔루션 앰플 마스크 후기)" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <select class="select" id="taskCat">
+              <option value="체험단">체험단</option>
+              <option value="블로그">블로그</option>
+              <option value="생활·행정">생활·행정</option>
+            </select>
+            <input class="input" id="taskDue" placeholder="기한 (예: 11/30)" />
+          </div>
+          <button class="btn btn-primary" id="addTaskBtn">+ 작업 추가</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 비서현황 -->
+    <section id="tab-status" class="hidden">
+      <div class="card">
+        <div class="section-title"><span>📊 파트별 가동 현황</span><span class="badge badge-green">정상</span></div>
+        <div class="item-list" id="deptStatusList"></div>
+      </div>
+      <div class="card">
+        <div class="section-title"><span>⏰ 예약된 루틴</span></div>
+        <div class="item-list">
+          <div class="item-row">
+            <div class="item-main">
+              <p class="item-title">🎁 평일 오전 9시 신규 체험단 브리핑</p>
+              <p class="item-meta">월~금 08:45 조사 시작 → 09:00 보고</p>
+            </div>
+            <span class="badge badge-green">가동 중</span>
+          </div>
+          <div class="item-row">
+            <div class="item-main">
+              <p class="item-title">📬 네이버·구글 메일함 정기 점검</p>
+              <p class="item-meta">6시간 주기 · 회신/협찬 메일 즉시 보고</p>
+            </div>
+            <span class="badge badge-green">가동 중</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 메모·백업 -->
+    <section id="tab-memo" class="hidden">
+      <div class="card">
+        <div class="section-title"><span>💾 데이터 백업 및 복원</span></div>
+        <p class="hero-desc" style="margin-bottom:10px;">
+          이 앱의 모든 작업·회의·메모는 현재 브라우저에 저장돼요. 캐시 정리 전에 JSON 파일로 백업해 두면 언제든 그대로 복원할 수 있어요.
+        </p>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button class="btn btn-primary" id="exportBtn">⬇️ JSON 백업 다운로드</button>
+          <button class="btn" id="importTriggerBtn">⬆️ 백업 파일 불러오기</button>
+          <input type="file" id="importFile" accept=".json,application/json" class="hidden" />
+        </div>
+        <p class="item-meta" id="backupInfoText">마지막 백업 기록: 없음</p>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>📝 자유 메모장</span><span class="item-meta" id="memoSavedAt">자동 저장</span></div>
+        <textarea class="textarea" id="freeMemo" style="min-height:170px;" placeholder="창준 님의 아이디어나 체험단 소감, 블로그 소재를 편하게 적어 두세요."></textarea>
+        <div class="btn-row" style="margin-top:10px; justify-content:space-between;">
+          <button class="btn btn-sm" id="resetDefaultBtn">기본 데이터로 되돌리기</button>
+          <button class="btn btn-primary btn-sm" id="saveMemoBtn">저장하기</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'changjun_office_v1';
+
+    const DEFAULT_DATA = {
+      motion: true,
+      lastBackupAt: null,
+      memo: '• 자유롭게 메모를 작성해 보세요.\n• 작성한 내용은 내 기기 브라우저에만 저장되며, JSON 백업 버튼으로 언제든 내보낼 수 있어요.',
+      tasks: [
+        { id: 't1', title: '체험단 발표 확인하기 (예시)', cat: '체험단', due: '진행 중', done: false },
+        { id: 't2', title: '블로그 초안 검토 및 발행 (예시)', cat: '블로그', due: '대기 중', done: false }
+      ],
+      meetings: [
+        { id: 'm1', title: '비서실 운영 메모 (예시)', date: '2026-11-27', note: '중요한 기준이나 결정 사항을 여기에 기록해 두세요.' }
+      ]
+    };
+
+    const ROOM_INFO = {
+      hq: {
+        title: '🎯 지휘실 · 쿼카 본부',
+        badge: '총괄 가동 중',
+        badgeClass: 'badge-green',
+        desc: '전체 일정과 우선순위를 조율하고 작업을 관리하는 본부예요.',
+        bullets: [
+          '작업실 탭에서 오늘 할 일과 기한을 관리할 수 있어요.',
+          '메모·백업 탭에서 JSON 파일로 안전하게 백업할 수 있어요.'
+        ],
+        targetTab: 'status'
+      },
+      meeting: {
+        title: '🏛️ 대회의실 · 기준 및 결정',
+        badge: '기록 보관',
+        badgeClass: 'badge-blue',
+        desc: '운영 규칙과 결정 사항을 정리해 두는 공간이에요.',
+        bullets: [
+          '회의실 탭에서 새 안건과 결정 내용을 바로 추가할 수 있어요.'
+        ],
+        targetTab: 'meeting'
+      },
+      trials: {
+        title: '🎁 체험단 파트',
+        badge: '대기 중',
+        badgeClass: 'badge-amber',
+        desc: '모집 공고와 발표 일정, 후기 마감을 챙기는 파트예요.',
+        bullets: [
+          '신청한 체험단과 발표일을 작업실에 등록해 관리해 보세요.'
+        ],
+        targetTab: 'tasks'
+      },
+      blog: {
+        title: '✍️ 블로그 파트',
+        badge: '대기 중',
+        badgeClass: 'badge-amber',
+        desc: '글감 메모, 사진 정리, 초안 검토를 관리하는 파트예요.',
+        bullets: [
+          '작성할 포스팅 주제를 작업실이나 메모장에 기록해 보세요.'
+        ],
+        targetTab: 'tasks'
+      },
+      mail: {
+        title: '📬 메일·일정 파트',
+        badge: '가동 중',
+        badgeClass: 'badge-green',
+        desc: '중요한 알림과 다가오는 일정을 한눈에 확인하는 파트예요.',
+        bullets: [
+          '다가오는 마감일과 일정을 비서현황에서 확인하세요.'
+        ],
+        targetTab: 'status'
+      },
+      lounge: {
+        title: '☕ 라운지 · 메모 & 백업',
+        badge: '휴식 공간',
+        badgeClass: 'badge-blue',
+        desc: '떠오른 아이디어를 메모하고, JSON 백업 파일로 소중한 기록을 안전하게 보관하세요.',
+        bullets: [
+          '브라우저 캐시 삭제 전 JSON 백업 다운로드 권장',
+          '백업 파일 불러오기로 언제든 1초 만에 복원 가능'
+        ],
+        targetTab: 'memo'
+      }
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_DATA),
+          ...parsed,
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : structuredClone(DEFAULT_DATA.tasks),
+          meetings: Array.isArray(parsed.meetings) ? parsed.meetings : structuredClone(DEFAULT_DATA.meetings)
+        };
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    let state = loadData();
+    let selectedRoom = 'hq';
+    let taskFilter = 'all';
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      ['map', 'meeting', 'tasks', 'status', 'memo'].forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('hidden', id !== tabId);
+      });
+    }
+
+    // Motion toggle
+    const motionToggle = document.getElementById('motionToggle');
+    const mapWrap = document.getElementById('mapWrap');
+    function renderMotion() {
+      mapWrap.classList.toggle('motion-on', state.motion);
+      motionToggle.textContent = state.motion ? '✨ 움직임 ON' : '⏸️ 움직임 OFF';
+    }
+    motionToggle.addEventListener('click', () => {
+      state.motion = !state.motion;
+      saveData();
+      renderMotion();
+    });
+
+    // Room pins
+    document.querySelectorAll('.room-pin').forEach(pin => {
+      pin.addEventListener('click', () => {
+        selectedRoom = pin.dataset.room;
+        renderRoomDetail();
+      });
+    });
+
+    function renderRoomDetail() {
+      document.querySelectorAll('.room-pin').forEach(p => {
+        p.classList.toggle('selected', p.dataset.room === selectedRoom);
+      });
+      const r = ROOM_INFO[selectedRoom];
+      const card = document.getElementById('roomDetailCard');
+      card.innerHTML = `
+        <div class="room-detail-head">
+          <h3 class="room-detail-title">${r.title}</h3>
+          <span class="badge ${r.badgeClass}">${r.badge}</span>
+        </div>
+        <p class="hero-desc" style="margin-bottom:10px;">${r.desc}</p>
+        <div class="item-list" style="margin-bottom:10px;">
+          ${r.bullets.map(b => `<div class="item-row" style="padding:8px 10px;"><span class="item-meta" style="color:var(--text);">• ${b}</span></div>`).join('')}
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="switchTab('${r.targetTab}')">해당 탭으로 이동 →</button>
+      `;
+    }
+
+    // Meetings
+    function renderMeetings() {
+      const list = document.getElementById('meetingList');
+      document.getElementById('meetingCountBadge').textContent = `${state.meetings.length}건`;
+      list.innerHTML = state.meetings.map(m => `
+        <div class="item-row">
+          <div class="item-main">
+            <p class="item-title">${escapeHtml(m.title)}</p>
+            <p class="item-meta" style="margin-bottom:4px;">${escapeHtml(m.date)}</p>
+            <p class="item-meta" style="color:var(--text);">${escapeHtml(m.note)}</p>
+          </div>
+          <button class="btn btn-sm" onclick="deleteMeeting('${m.id}')">삭제</button>
+        </div>
+      `).join('') || '<p class="item-meta">아직 기록이 없어요.</p>';
+    }
+
+    document.getElementById('addMeetingBtn').addEventListener('click', () => {
+      const title = document.getElementById('meetingTitle').value.trim();
+      const note = document.getElementById('meetingNote').value.trim();
+      if (!title) return showToast('안건 제목을 입력해 주세요');
+      const today = new Date().toISOString().slice(0, 10);
+      state.meetings.unshift({ id: 'm_' + Date.now(), title, date: today, note: note || '내용 없음' });
+      saveData();
+      document.getElementById('meetingTitle').value = '';
+      document.getElementById('meetingNote').value = '';
+      renderMeetings();
+      showToast('회의 기록을 추가했어요');
+    });
+
+    window.deleteMeeting = function(id) {
+      state.meetings = state.meetings.filter(m => m.id !== id);
+      saveData();
+      renderMeetings();
+    };
+
+    // Tasks
+    document.querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        taskFilter = ch.dataset.filter;
+        document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === ch));
+        renderTasks();
+      });
+    });
+
+    function renderTasks() {
+      const filtered = state.tasks.filter(t => {
+        if (taskFilter === 'all') return true;
+        if (taskFilter === 'done') return t.done;
+        return t.cat === taskFilter && !t.done;
+      });
+      const openCount = state.tasks.filter(t => !t.done).length;
+      document.getElementById('taskCountBadge').textContent = `남은 일 ${openCount}건`;
+      const list = document.getElementById('taskList');
+      list.innerHTML = filtered.map(t => `
+        <div class="item-row">
+          <div class="item-main" style="cursor:pointer;" onclick="toggleTask('${t.id}')">
+            <p class="item-title ${t.done ? 'done' : ''}">${t.done ? '✅' : '⬜'} ${escapeHtml(t.title)}</p>
+            <p class="item-meta">${escapeHtml(t.cat)} · ${escapeHtml(t.due || '기한 미정')}</p>
+          </div>
+          <button class="btn btn-sm" onclick="deleteTask('${t.id}')">삭제</button>
+        </div>
+      `).join('') || '<p class="item-meta">해당하는 작업이 없어요.</p>';
+    }
+
+    document.getElementById('addTaskBtn').addEventListener('click', () => {
+      const title = document.getElementById('taskTitle').value.trim();
+      const cat = document.getElementById('taskCat').value;
+      const due = document.getElementById('taskDue').value.trim();
+      if (!title) return showToast('작업 제목을 입력해 주세요');
+      state.tasks.unshift({ id: 't_' + Date.now(), title, cat, due: due || '기한 미정', done: false });
+      saveData();
+      document.getElementById('taskTitle').value = '';
+      document.getElementById('taskDue').value = '';
+      renderTasks();
+      renderStatus();
+      showToast('작업을 추가했어요');
+    });
+
+    window.toggleTask = function(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      saveData();
+      renderTasks();
+      renderStatus();
+    };
+
+    window.deleteTask = function(id) {
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      saveData();
+      renderTasks();
+      renderStatus();
+    };
+
+    // Dept status
+    function renderStatus() {
+      const total = state.tasks.length || 1;
+      const done = state.tasks.filter(t => t.done).length;
+      const pct = Math.round((done / total) * 100);
+      const depts = [
+        { name: '🎯 쿼카 총괄 본부', status: '대기·지휘 중', desc: `전체 등록 작업 ${total}건 중 ${done}건 완료`, pct },
+        { name: '🎁 체험단 파트', status: '가동 중', desc: '체험단 일정과 발표 확인을 관리해요', pct: 60 },
+        { name: '✍️ 블로그 파트', status: '가동 중', desc: '포스팅 글감과 초안 일정을 관리해요', pct: 70 },
+        { name: '📬 메일·일정 파트', status: '가동 중', desc: '중요 알림과 생활 일정을 챙겨요', pct: 85 }
+      ];
+      document.getElementById('deptStatusList').innerHTML = depts.map(d => `
+        <div class="item-row" style="flex-direction:column; align-items:stretch;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="item-title" style="margin:0;">${d.name}</span>
+            <span class="badge badge-green">${d.status}</span>
+          </div>
+          <p class="item-meta" style="margin-top:4px;">${d.desc}</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:${d.pct}%"></div></div>
+        </div>
+      `).join('');
+    }
+
+    // Memo & Backup
+    const freeMemoEl = document.getElementById('freeMemo');
+    function renderMemo() {
+      freeMemoEl.value = state.memo || '';
+      document.getElementById('backupInfoText').textContent =
+        state.lastBackupAt ? `마지막 백업 기록: ${state.lastBackupAt}` : '마지막 백업 기록: 없음';
+    }
+
+    freeMemoEl.addEventListener('input', () => {
+      state.memo = freeMemoEl.value;
+      saveData();
+      document.getElementById('memoSavedAt').textContent = '자동 저장됨';
+    });
+
+    document.getElementById('saveMemoBtn').addEventListener('click', () => {
+      state.memo = freeMemoEl.value;
+      saveData();
+      showToast('메모를 저장했어요');
+    });
+
+    function exportBackup() {
+      const now = new Date();
+      const stamp = now.toLocaleString('ko-KR');
+      state.lastBackupAt = stamp;
+      saveData();
+      renderMemo();
+
+      const payload = JSON.stringify({
+        app: 'changjun-office',
+        version: 1,
+        exportedAt: now.toISOString(),
+        data: state
+      }, null, 2);
+
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `창준비서실-백업-${now.toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('JSON 백업 파일을 저장했어요');
+    }
+
+    document.getElementById('exportBtn').addEventListener('click', exportBackup);
+    document.getElementById('quickBackupBtn').addEventListener('click', exportBackup);
+
+    const importFile = document.getElementById('importFile');
+    document.getElementById('importTriggerBtn').addEventListener('click', () => importFile.click());
+    importFile.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const imported = parsed.data || parsed;
+        if (!imported || !Array.isArray(imported.tasks)) throw new Error('invalid');
+        state = { ...structuredClone(DEFAULT_DATA), ...imported };
+        saveData();
+        renderAll();
+        showToast('백업 데이터를 복원했어요!');
+      } catch {
+        showToast('올바른 백업 JSON 파일이 아니에요');
+      } finally {
+        importFile.value = '';
+      }
+    });
+
+    document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+      if (!confirm('초기 기본 데이터로 되돌릴까요? (현재 메모와 추가한 작업이 덮어써져요)')) return;
+      state = structuredClone(DEFAULT_DATA);
+      saveData();
+      renderAll();
+      showToast('기본 데이터로 되돌렸어요');
+    });
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function renderAll() {
+      renderMotion();
+      renderRoomDetail();
+      renderMeetings();
+      renderTasks();
+      renderStatus();
+      renderMemo();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
