@@ -289,8 +289,8 @@
       backdrop-filter: blur(6px);
       border: 1.5px solid rgba(141, 91, 52, 0.28);
       border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 11.5px;
+      padding: 4px 8px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--text);
       white-space: nowrap;
@@ -300,6 +300,14 @@
       box-shadow: 0 4px 12px rgba(60, 43, 30, 0.16);
       cursor: pointer;
       transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    @media (max-width: 400px) {
+      .room-pin {
+        padding: 3px 7px;
+        font-size: 10px;
+        gap: 3px;
+      }
     }
 
     .room-pin.selected {
@@ -562,12 +570,12 @@
       <div class="map-wrap motion-on" id="mapWrap">
         <div class="map-stage" id="mapStage">
           <img src="./office-map.png" alt="창준 비서실 오피스 맵" />
-          <button class="room-pin selected" data-room="hq" style="left:52%; top:29%;">🎯 지휘실</button>
-          <button class="room-pin" data-room="meeting" style="left:22%; top:53%;">🏛️ 대회의실</button>
-          <button class="room-pin" data-room="trials" style="left:40%; top:53%;">🎁 체험단</button>
-          <button class="room-pin" data-room="blog" style="left:52%; top:56%;">✍️ 블로그</button>
-          <button class="room-pin" data-room="mail" style="left:65%; top:53%;">📬 메일·일정</button>
-          <button class="room-pin" data-room="lounge" style="left:79%; top:75%;">☕ 라운지</button>
+          <button class="room-pin selected" data-room="hq" style="left:52%; top:28%;">🎯 지휘실</button>
+          <button class="room-pin" data-room="meeting" style="left:16%; top:55%;">🏛️ 대회의실</button>
+          <button class="room-pin" data-room="trials" style="left:38%; top:55%;">🎁 체험단</button>
+          <button class="room-pin" data-room="blog" style="left:50%; top:65%;">✍️ 블로그</button>
+          <button class="room-pin" data-room="mail" style="left:67%; top:55%;">📬 메일·일정</button>
+          <button class="room-pin" data-room="lounge" style="left:79%; top:77%;">☕ 라운지</button>
         </div>
       </div>
 
